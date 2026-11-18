@@ -12,6 +12,11 @@ Object >> isOrdered [
 ]
 
 { #category : '*Zag-PythonFeatures' }
+Object >> match [
+	^Match new: self
+]
+
+{ #category : '*Zag-PythonFeatures' }
 Object >> pythonAnd: other [
 	"Like 'and:', but using Python's truthy/falsy semantics."
 	^self toPythonBoolean

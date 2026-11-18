@@ -1,0 +1,32 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "https://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+
+<svg width="800" height="600" version="1.1" xmlns="http://www.w3.org/2000/svg">
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="400.5" cy="172.5" rx="30" ry="30"/>
+	<text x="378.5" y="178.5" font-family="Times New Roman" font-size="20">ready</text>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="280.5" cy="363.5" rx="30" ry="30"/>
+	<text x="262.5" y="369.5" font-family="Times New Roman" font-size="20">miss</text>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="535.5" cy="368.5" rx="30" ry="30"/>
+	<text x="516.5" y="374.5" font-family="Times New Roman" font-size="20">done</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 289.013,334.742 A 364.848,364.848 0 0 1 378.285,192.649"/>
+	<polygon fill="black" stroke-width="1" points="289.013,334.742 296.329,328.786 286.865,325.556"/>
+	<text x="190.5" y="251.5" font-family="Times New Roman" font-size="20">case/guard false</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 389.54,200.422 A 527.836,527.836 0 0 1 300.899,341.509"/>
+	<polygon fill="black" stroke-width="1" points="389.54,200.422 381.806,205.825 391.007,209.741"/>
+	<text x="357.5" y="293.5" font-family="Times New Roman" font-size="20">run: (no-op)</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 371.082,167.25 A 22.5,22.5 0 1 1 386.773,145.956"/>
+	<text x="218.5" y="124.5" font-family="Times New Roman" font-size="20">case/guard true</text>
+	<polygon fill="black" stroke-width="1" points="386.773,145.956 389.118,136.819 379.587,139.844"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 426.518,187.397 A 244.16,244.16 0 0 1 530.856,338.881"/>
+	<polygon fill="black" stroke-width="1" points="530.856,338.881 534.017,329.992 524.252,332.144"/>
+	<text x="499.5" y="245.5" font-family="Times New Roman" font-size="20">run: (executes)</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 270.903,391.8 A 22.5,22.5 0 1 1 252.2,373.097"/>
+	<text x="142.5" y="431.5" font-family="Times New Roman" font-size="20">case/guard</text>
+	<polygon fill="black" stroke-width="1" points="252.2,373.097 243.516,369.41 245.081,379.287"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 522.123,395.222 A 22.5,22.5 0 1 1 506.153,374.136"/>
+	<text x="343.5" y="429.5" font-family="Times New Roman" font-size="20">case, guard, run:</text>
+	<polygon fill="black" stroke-width="1" points="506.153,374.136 498.056,369.296 498.254,379.294"/>
+	<polygon stroke="black" stroke-width="1" points="448.5,133.5 423.783,153.582"/>
+	<text x="454.5" y="125.5" font-family="Times New Roman" font-size="20">initial</text>
+	<polygon fill="black" stroke-width="1" points="423.783,153.582 433.145,152.418 426.839,144.657"/>
+</svg>

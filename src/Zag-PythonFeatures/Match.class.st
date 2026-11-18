@@ -1,3 +1,13 @@
+"
+I represent a match statement, which takes an object and matches it to one of any number of conditions.
+
+My variables are:
+- #objectToMatch, which represents the object that matches to case conditions,
+- #matchState, which is #ready if the next run: statement would match, #missed if the next run: statement woul not match, and #done if a run: block has already successfully executed from a valid match.
+- #returnValue, which is the return value of the valid match's block, and is returned by all run: calls.
+
+Check the documentation of the methods in the controlling protocol to see what conditions a match can have.  If there are multiple conditions before a run:, it only matches if all of them are true.  If there are no conditions before a run:, it always matches.
+"
 Class {
 	#name : 'Match',
 	#superclass : 'Object',
@@ -27,32 +37,28 @@ Match class >> new: anObject [
 
 { #category : 'controlling' }
 Match >> case: anObject [
-	matchState = #matchFinalized ifTrue: [ ^returnValue ].
-	(matchState = #noMatch and: [ self objectToMatch = anObject ])
-		ifTrue: [ matchState := #matchFound ].
-	^returnValue
+	"This condition matches if my object to match is equal to the argument."
+	^self guard: [ self objectToMatch = anObject ]
 ]
 
 { #category : 'controlling' }
 Match >> cases: aCollection [
-	matchState = #matchFinalized ifTrue: [ ^returnValue ].
-	(matchState = #noMatch and: [ aCollection includes: self objectToMatch ])
-		ifTrue: [ matchState := #matchFound ].
-	^returnValue
+	"This condition matches if my object to match is any of the elements of the provided collection."
+	^self guard: [ aCollection includes: self objectToMatch ]
 ]
 
 { #category : 'controlling' }
 Match >> guard: aCondition [
-	matchState = #matchFinalized ifTrue: [ ^returnValue ].
-	(matchState = #matchFound and: [ aCondition value not ])
-		ifTrue: [ matchState := #noMatch ].
+	"This condition matches if the provided boolean (or block) is true."
+	(matchState = #ready and: [ aCondition value not ])
+		ifTrue: [ matchState := #missed ].
 	^returnValue
 ]
 
 { #category : 'initialization' }
 Match >> initialize [
 	super initialize.
-	matchState := #noMatch.
+	matchState := #ready.
 ]
 
 { #category : 'accessing' }
@@ -69,9 +75,10 @@ Match >> objectToMatch: anObject [
 
 { #category : 'evaluating' }
 Match >> run: aBlock [
-	matchState = #matchFound ifTrue: [ 
-		matchState := #matchFinalized.
+	matchState = #ready ifTrue: [ 
 		returnValue := aBlock value.
+		matchState := #done.
 	].
+	matchState = #missed ifTrue: [ matchState := #ready ].
 	^returnValue
 ]
