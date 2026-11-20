@@ -17,6 +17,13 @@ ManifestZagPythonFeaturesTests class >> ruleReAssertWithBooleanEqualtiyRuleV1Fal
 ]
 
 { #category : 'code-critics' }
+ManifestZagPythonFeaturesTests class >> ruleReCyclomaticComplexityRuleV1FalsePositive [
+
+	<ignoreForCoverage>
+	^ #(#(#(#RGMethodDefinition #(#MatchTest #testMatchBlockShort #false)) #'2026-11-20T07:17:10.322-05:00') #(#(#RGMethodDefinition #(#MatchTest #testMatchBlock #false)) #'2026-11-20T07:17:13.996-05:00') )
+]
+
+{ #category : 'code-critics' }
 ManifestZagPythonFeaturesTests class >> ruleUnaryAccessingMethodWithoutReturnRuleV1FalsePositive [
 
 	<ignoreForCoverage>

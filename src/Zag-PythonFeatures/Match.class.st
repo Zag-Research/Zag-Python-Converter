@@ -55,10 +55,58 @@ Match >> case: anObject [
 	^self guard: [ self objectToMatch = anObject ]
 ]
 
+{ #category : 'helpers' }
+Match >> case: anObject guard: aCondition run: aBlock [
+	matchState = #ready ifFalse: [ ^returnValue ].
+	(self objectToMatch = anObject and: [ aCondition value ]) ifTrue: [
+		returnValue := aBlock value.
+		matchState := #done.
+		returnBlock ifNotNil: [ ^returnBlock value: returnValue ].
+	].
+	^returnValue
+	
+]
+
+{ #category : 'helpers' }
+Match >> case: anObject run: aBlock [
+	matchState = #ready ifFalse: [ ^returnValue ].
+	self objectToMatch = anObject ifTrue: [
+		returnValue := aBlock value.
+		matchState := #done.
+		returnBlock ifNotNil: [ ^returnBlock value: returnValue ].
+	].
+	^returnValue
+	
+]
+
 { #category : 'controlling' }
 Match >> cases: aCollection [
 	"This condition matches if my object to match is any of the elements of the provided collection."
 	^self guard: [ aCollection includes: self objectToMatch ]
+]
+
+{ #category : 'helpers' }
+Match >> cases: aCollection guard: aCondition run: aBlock [
+	matchState = #ready ifFalse: [ ^returnValue ].
+	((aCollection includes: self objectToMatch) and: [ aCondition value ]) ifTrue: [
+		returnValue := aBlock value.
+		matchState := #done.
+		returnBlock ifNotNil: [ ^returnBlock value: returnValue ].
+	].
+	^returnValue
+	
+]
+
+{ #category : 'helpers' }
+Match >> cases: aCollection run: aBlock [
+	matchState = #ready ifFalse: [ ^returnValue ].
+	(aCollection includes: self objectToMatch) ifTrue: [
+		returnValue := aBlock value.
+		matchState := #done.
+		returnBlock ifNotNil: [ ^returnBlock value: returnValue ].
+	].
+	^returnValue
+	
 ]
 
 { #category : 'controlling' }
@@ -67,6 +115,18 @@ Match >> guard: aCondition [
 	(matchState = #ready and: [ aCondition value not ])
 		ifTrue: [ matchState := #missed ].
 	^returnValue
+]
+
+{ #category : 'helpers' }
+Match >> guard: aCondition run: aBlock [
+	matchState = #ready ifFalse: [ ^returnValue ].
+	aCondition value ifTrue: [
+		returnValue := aBlock value.
+		matchState := #done.
+		returnBlock ifNotNil: [ ^returnBlock value: returnValue ].
+	].
+	^returnValue
+	
 ]
 
 { #category : 'initialization' }
