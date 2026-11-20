@@ -17,6 +17,11 @@ Object >> match [
 ]
 
 { #category : '*Zag-PythonFeatures' }
+Object >> match: aBlock [
+	^Match on: self match: aBlock
+]
+
+{ #category : '*Zag-PythonFeatures' }
 Object >> pythonAnd: other [
 	"Like 'and:', but using Python's truthy/falsy semantics."
 	^self toPythonBoolean

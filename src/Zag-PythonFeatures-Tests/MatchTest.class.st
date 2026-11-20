@@ -18,6 +18,23 @@ MatchTest >> testFailedMatch [
 ]
 
 { #category : 'tests' }
+MatchTest >> testMatchBlock [
+	| result endRan |
+	endRan := false.
+	result := Match on: #correct match: [ :matcher | matcher
+		cases: #(#correct #coret #wrong); guard: [ 1 = 2 ]; run: [ #case1 ];
+		case: #correct; guard: [ 1 + 1 = 3 ]; run: [ #case2 ];
+		case: #wrong; guard: [ 2 + 2 = 4 ]; run: [ #case3 ];
+		case: #wrong; run: [ #case4 ];
+		case: #correct; guard: [ 2 + 2 ~= 5 ]; run: [ #case5 ];
+		run: [ #case6 ].
+		endRan := true.
+	].
+	self assert: result equals: #case5.
+	self deny: endRan.
+]
+
+{ #category : 'tests' }
 MatchTest >> testOtherwiseMatch [
 	| result |
 	result := #correct match
