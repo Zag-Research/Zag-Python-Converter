@@ -127,21 +127,21 @@ This version is mainly about functions, classes and exceptions, but like v0.3, a
 - [X] §8.4.3 else clause
 - [X] §8.4.4 finally clause
 - [X] §8.5 The with statement
-- [ ] §8.6 The match statement
-- [ ] §8.6.1 Overview
-- [ ] §8.6.2 Guards
+- [X] §8.6 The match statement
+- [X] §8.6.1 Overview
+- [X] §8.6.2 Guards
 - [ ] §8.6.3 Irrefutable Case Blocks
-- [ ] §8.6.4 Patterns
-- [ ] §8.6.4.1 OR Patterns
+- [X] §8.6.4 Patterns
+- [X] §8.6.4.1 OR Patterns
 - [ ] §8.6.4.2 AS Patterns
-- [ ] §8.6.4.3 Literal Patterns
+- [X] §8.6.4.3 Literal Patterns
 - [ ] §8.6.4.4 Capture Patterns
 - [ ] §8.6.4.5 Wildcard Patterns
-- [ ] §8.6.4.6 Value Patterns
+- [X] §8.6.4.6 Value Patterns
 - [ ] §8.6.4.7 Group Patterns
 - [ ] §8.6.4.8 Sequence Patterns
 - [ ] §8.6.4.9 Mapping Patterns
-- [ ] §8.6.4.10 Class Patterns
+- [X] §8.6.4.10 Class Patterns
 - [ ] §8.7 Function definitions
 - [ ] §8.8 Class definitions
 

@@ -554,6 +554,30 @@ ZagToPythonConversionTest >> testListLiteral [
 	self assert: source2 convertsTo: '[1, 2, 3, 4]'.
 ]
 
+{ #category : 'tests - control flow' }
+ZagToPythonConversionTest >> testMatch [
+	| assignBlock ast expected |
+	assignBlock := [ :name :value | ASBlockNode locals: #() body: { 
+		ASAssign variable: (ASRef variable: name) expression: (ASLiteral literal: value) } ].
+	ast := ASSend target: (ASRef variable: #Match) selector: #on:match: args: { ASRef variable: #a.
+		ASBlockNode arguments: { ASRef variable: #arg } locals: #() body: {
+			ASCascade target: (ASRef variable: #arg) sends: {
+				ASSend selector: #case:guard:run: args: {
+					ASLiteral literal: 10. ASRef variable: #b. assignBlock value: #x value: 0 }.
+				ASSend selector: #cases:run: args: { 
+					ASArray statements: { ASLiteral literal: 11. ASLiteral literal: 11 }.
+						assignBlock value: #x value: 1 }
+			}
+		}
+	}.
+	expected := 'match a:
+	case 10 if b:
+		x = 0
+	case 11 | 12:
+		x = 1
+'
+]
+
 { #category : 'tests - literals' }
 ZagToPythonConversionTest >> testMultilineStringLiteral [
 	"Test that string literals convert properly."
