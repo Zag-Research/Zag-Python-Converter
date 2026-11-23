@@ -130,7 +130,7 @@ This version is mainly about functions, classes and exceptions, but like v0.3, a
 - [X] §8.6 The match statement
 - [X] §8.6.1 Overview
 - [X] §8.6.2 Guards
-- [ ] §8.6.3 Irrefutable Case Blocks
+- [X] §8.6.3 Irrefutable Case Blocks
 - [X] §8.6.4 Patterns
 - [X] §8.6.4.1 OR Patterns
 - [ ] §8.6.4.2 AS Patterns

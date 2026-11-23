@@ -54,6 +54,8 @@ ZagMatchPartConverter >> visit: aSend asVisitor: aVisitor [
 		[ self visitCasesPart: (self part: #cases of: aSend) statements asVisitor: aVisitor ].
 	(self parts includes: #guard) ifTrue:
 		[ self visitGuardPart: (self part: #guard of: aSend) asVisitor: aVisitor ].
+	(self parts includesAny: #(#case #cases guard))
+		ifFalse: [ aVisitor resultStream nextPut: $_ ].
 	aVisitor resultStream nextPut: $:; nextPut: Character cr.
 	aVisitor visitIndentedBlock: (self part: #run of: aSend).
 	aVisitor resultStream skip: -1.

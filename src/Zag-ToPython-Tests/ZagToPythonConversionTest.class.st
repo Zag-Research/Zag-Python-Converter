@@ -566,7 +566,8 @@ ZagToPythonConversionTest >> testMatch [
 					ASLiteral literal: 10. ASRef variable: #b. assignBlock value: #x value: 0 }.
 				ASSend selector: #cases:run: args: { 
 					ASArray statements: { ASLiteral literal: 11. ASLiteral literal: 12 }.
-						assignBlock value: #x value: 1 }
+						assignBlock value: #x value: 1 }.
+				ASSend selector: #run: args: { assignBlock value: #x value: 2 }
 			}
 		}
 	}.
@@ -575,6 +576,8 @@ ZagToPythonConversionTest >> testMatch [
 		x = 0
 	case 11 | 12:
 		x = 1
+	case _:
+		x = 2
 '.
 	self assert: ast convertsTo: expected.
 ]
