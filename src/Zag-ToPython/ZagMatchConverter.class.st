@@ -55,7 +55,6 @@ ZagMatchConverter >> visit: aSend asVisitor: aVisitor [
 	block isASBlock ifTrue: [ block := block body first ].
 	aVisitor resultStream nextPutAll: 'match '.
 	aVisitor visit: target.
-	aVisitor addIndent: 1.
-	block sends do: [ :each | aVisitor visit: each ].
-	aVisitor addIndent: -1.
+	aVisitor resultStream nextPut: $:; nextPut: Character cr.
+	aVisitor visitIndentedBlock: block sends.
 ]

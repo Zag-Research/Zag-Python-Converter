@@ -47,15 +47,16 @@ ZagMatchPartConverter >> parts: anObject [
 ZagMatchPartConverter >> visit: aSend asVisitor: aVisitor [
 	"Converts aSend to Python, outputting the code to aVisitor.  You may call its visiting helpers."
 	"This method assumes, and will only be called if, aSend's selector is appropriate for this object."
-	aVisitor nextPutAll: 'case '.
+	aVisitor resultStream nextPutAll: 'case '.
 	(self parts includes: #case) ifTrue:
 		[ self visitCasePart: (self part: #case of: aSend) asVisitor: aVisitor ].
 	(self parts includes: #cases) ifTrue:
-		[ self visitCasesPart: (self part: #cases of: aSend) asVisitor: aVisitor ].
+		[ self visitCasesPart: (self part: #cases of: aSend) statements asVisitor: aVisitor ].
 	(self parts includes: #guard) ifTrue:
-		[ self visitCasesPart: (self part: #cases of: aSend) asVisitor: aVisitor ].
+		[ self visitGuardPart: (self part: #guard of: aSend) asVisitor: aVisitor ].
 	aVisitor resultStream nextPut: $:; nextPut: Character cr.
 	aVisitor visitIndentedBlock: (self part: #run of: aSend).
+	aVisitor resultStream skip: -1.
 ]
 
 { #category : 'visiting' }
@@ -67,14 +68,15 @@ ZagMatchPartConverter >> visitCasePart: aPart asVisitor: aVisitor [
 ZagMatchPartConverter >> visitCasesPart: aCollection asVisitor: aVisitor [
 	aCollection
 		do: [ :each | self visitCasePart: each asVisitor: aVisitor ]
-		separatedBy: [ aVisitor nextPutAll: ' | ' ]
+		separatedBy: [ aVisitor resultStream nextPutAll: ' | ' ]
 ]
 
 { #category : 'visiting' }
 ZagMatchPartConverter >> visitGuardPart: aCondition asVisitor: aVisitor [
 	aCondition isASBlock ifTrue: [
 		aCondition body size > 1 ifTrue: [ self notYetImplemented ].
-		self visitGuardPart: aCondition body first asVisitor: aVisitor.
+		^self visitGuardPart: aCondition body first asVisitor: aVisitor.
 	].
+	aVisitor resultStream nextPutAll: ' if '.
 	aVisitor visit: aCondition.
 ]
