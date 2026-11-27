@@ -6,6 +6,32 @@ Class {
 	#tag : 'Control Flow'
 }
 
+{ #category : 'helpers' }
+MatchTest >> matchFactorial: aNumber [
+	^aNumber match: [ :matcher | matcher
+		case: 0 run: [ 1 ];
+		case: #n matchVariable guard: [ aNumber isInteger and: [ aNumber > 0 ] ]
+			run: [ :n | n * (self matchFactorial: n - 1) ].
+	]
+]
+
+{ #category : 'tests' }
+MatchTest >> testBasicMatching [
+	Match on: 12 match: [ :matcher | matcher
+		case: #x matchVariable run: [ :x | self assert: x equals: 12 ].
+	]
+]
+
+{ #category : 'tests' }
+MatchTest >> testDictMatch [
+	Match on: { #a -> 1. #b -> 2 } asDictionary match: [ :matcher | matcher
+		case: { #a -> #x matchVariable. #b -> #y matchVariable } asDictionary run: [ :x :y |
+			self assert: x equals: 1.
+			self assert: y equals: 2.
+		]
+	]
+]
+
 { #category : 'tests' }
 MatchTest >> testFailedMatch [
 	| result |
@@ -26,6 +52,17 @@ MatchTest >> testFailedMatchShort [
 		case: #wrong guard: [ 2 + 2 = 4 ] run: [ #case3 ];
 		case: #wrong run: [ #case4 ].
 	self assert: result equals: nil.
+]
+
+{ #category : 'tests' }
+MatchTest >> testListMatch [
+	Match on: #(1 2 3) match: [ :matcher | matcher
+		case: (#(#a #b #c) collect: #matchVariable) run: [ :a :b :c |
+			self assert: a equals: 1.
+			self assert: b equals: 2.
+			self assert: c equals: 3.
+		]
+	]
 ]
 
 { #category : 'tests' }
@@ -60,6 +97,13 @@ MatchTest >> testMatchBlockShort [
 	].
 	self assert: result equals: #case5.
 	self deny: endRan.
+]
+
+{ #category : 'tests' }
+MatchTest >> testMatchFactorial [
+	{ 0 -> 1. 1 -> 1. 2 -> 2. 3 -> 6. 4 -> 24. 6 -> 720 } associationsDo: [ :assoc |
+		self assert: (self matchFactorial: assoc key) equals: assoc value
+	]
 ]
 
 { #category : 'tests' }
