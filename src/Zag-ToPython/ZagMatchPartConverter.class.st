@@ -24,6 +24,15 @@ ZagMatchPartConverter class >> putRules: aClass [
 	]
 ]
 
+{ #category : 'helpers' }
+ZagMatchPartConverter >> outputMatchCollection: aCollection parts: outputParts asVisitor: aVisitor [
+	aVisitor resultStream nextPutAll: outputParts first.
+	aCollection
+		do: [ :each | self visitCasePart: each asVisitor: aVisitor ]
+		separatedBy: [ aVisitor resultStream nextPutAll: outputParts second ].
+	aVisitor resultStream nextPutAll: outputParts third.
+]
+
 { #category : 'parsing' }
 ZagMatchPartConverter >> part: aSymbol of: aSend [
 	"Accept a symbol, and return the corresponding part of the provided send, or null if not available."
@@ -63,6 +72,20 @@ ZagMatchPartConverter >> visit: aSend asVisitor: aVisitor [
 
 { #category : 'visiting' }
 ZagMatchPartConverter >> visitCasePart: aPart asVisitor: aVisitor [
+	aPart isASSend ifTrue: [
+		aPart selector = #matchVariable
+			ifTrue: [ ^aVisitor resultStream nextPutAll: aPart target literal asString ].
+		aPart selector = #asDictionary
+			ifTrue: [ ^self outputMatchCollection: aPart target statements parts: #('{' ', ' '}') asVisitor: aVisitor ].
+		aPart selector = #-> ifTrue: [
+			self visitCasePart: aPart target asVisitor: aVisitor.
+			aVisitor resultStream nextPutAll: ': '.
+			^self visitCasePart: aPart args first asVisitor: aVisitor.
+		]
+	].
+	(aPart isKindOf: ASArray) ifTrue: [ 
+		^self outputMatchCollection: aPart statements parts: #('[' ', ' ']') asVisitor: aVisitor
+	].
 	aVisitor visit: aPart.
 ]
 

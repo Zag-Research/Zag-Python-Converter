@@ -565,8 +565,13 @@ ZagToPythonConversionTest >> testMatch [
 				ASSend selector: #case:guard:run: args: {
 					ASLiteral literal: 10. ASRef variable: #b. assignBlock value: #x value: 0 }.
 				ASSend selector: #cases:run: args: { 
-					ASArray statements: { ASLiteral literal: 11. ASLiteral literal: 12 }.
-						assignBlock value: #x value: 1 }.
+					ASArray statements: { ASLiteral literal: 11. ASLiteral literal: 12. ASArray statements: { 
+						ASSend target: (ASLiteral literal: #e) selector: #matchVariable.
+						ASSend target: (ASArray statements: {
+							ASSend target: (ASRef variable: #f) selector: #-> args: { ASRef variable: #g }
+						}) selector: #asDictionary } }.
+					(assignBlock value: #x value: 1) arguments: (#(#e #f #g) collect: [ :v | 
+						ASRef variable: v ]) }.
 				ASSend selector: #run: args: { assignBlock value: #x value: 2 }
 			}
 		}
@@ -574,7 +579,7 @@ ZagToPythonConversionTest >> testMatch [
 	expected := 'match a:
 	case 10 if b:
 		x = 0
-	case 11 | 12:
+	case 11 | 12 | [e, {f: g}]:
 		x = 1
 	case _:
 		x = 2

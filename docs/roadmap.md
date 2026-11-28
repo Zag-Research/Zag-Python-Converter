@@ -135,12 +135,12 @@ This version is mainly about functions, classes and exceptions, but like v0.3, a
 - [X] §8.6.4.1 OR Patterns
 - [ ] §8.6.4.2 AS Patterns
 - [X] §8.6.4.3 Literal Patterns
-- [ ] §8.6.4.4 Capture Patterns
-- [ ] §8.6.4.5 Wildcard Patterns
+- [X] §8.6.4.4 Capture Patterns
+- [X] §8.6.4.5 Wildcard Patterns
 - [X] §8.6.4.6 Value Patterns
-- [ ] §8.6.4.7 Group Patterns
-- [ ] §8.6.4.8 Sequence Patterns
-- [ ] §8.6.4.9 Mapping Patterns
+- [X] §8.6.4.7 Group Patterns
+- [X] §8.6.4.8 Sequence Patterns
+- [X] §8.6.4.9 Mapping Patterns
 - [X] §8.6.4.10 Class Patterns
 - [ ] §8.7 Function definitions
 - [ ] §8.8 Class definitions
