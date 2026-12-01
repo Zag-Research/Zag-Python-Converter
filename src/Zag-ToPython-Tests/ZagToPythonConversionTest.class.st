@@ -587,6 +587,27 @@ ZagToPythonConversionTest >> testMatch [
 	self assert: ast convertsTo: expected.
 ]
 
+{ #category : 'tests - control flow' }
+ZagToPythonConversionTest >> testMatchAssign [
+	"Tests converting the statement that matches with 'as' are converted to."
+	| ast expected |
+	ast := ASSend target: (ASRef variable: #Match) selector: #on:match: args: {
+		ASAssign variable: (ASRef variable: #b) expression: (ASRef variable: #a).
+		ASBlockNode arguments: { ASRef variable: #arg } locals: #() body: {
+			ASCascade target: (ASRef variable: #arg) sends: {
+				ASSend selector: #case:run: args: {
+					ASLiteral literal: 10. ASBlockNode locals: #() body: { 
+						ASAssign variable: (ASRef variable: #x) expression: (ASRef variable: #b) } }.
+			}
+		}
+	}.
+	expected := 'match b := a:
+	case 10:
+		x = b
+'.
+	self assert: ast convertsTo: expected.
+]
+
 { #category : 'tests - literals' }
 ZagToPythonConversionTest >> testMultilineStringLiteral [
 	"Test that string literals convert properly."
