@@ -25,6 +25,12 @@ BlockClosure >> onErrorDo: errorHandlerBlock else: otherBlock [
 ]
 
 { #category : '*Zag-PythonFeatures' }
+BlockClosure >> valueWithReturn [
+	"Like Pharo's valueWithExit, but the return accepts an argument and returns it."
+	^ self value: [ :x | ^x ]
+]
+
+{ #category : '*Zag-PythonFeatures' }
 BlockClosure >> whileTrueWithBreak: aBlock [
 	"Continually run aBlock as long as my value is true."
 	"aBlock accepts one argument: an instance of BreakableBlockClosure."

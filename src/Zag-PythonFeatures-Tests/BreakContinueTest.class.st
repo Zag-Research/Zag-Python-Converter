@@ -79,3 +79,16 @@ BreakContinueTest >> testContinueWhile [
 	].
 	self assert: a equals: #(1 4 6 8 9 10 12 14 15 16 18 20) asOrderedCollection
 ]
+
+{ #category : 'tests' }
+BreakContinueTest >> testValueWithReturn [
+	| f |
+	f := [ :x | [ :return |
+		x < 0 ifTrue: [ return value: 'Negative' ].
+		x > 0 ifTrue: [ return value: 'Positive' ].
+		'Zero'
+	] valueWithReturn ].
+	self assert: (f value: 1) equals: 'Positive'.
+	self assert: (f value: -1) equals: 'Negative'.
+	self assert: (f value: 0) equals: 'Zero'.
+]
