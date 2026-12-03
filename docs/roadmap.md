@@ -111,6 +111,8 @@ This version is mainly about functions, classes and exceptions, but like v0.3, a
 - [X] §6.2.6 List displays
 - [X] §6.2.7 Set displays
 - [X] §6.2.8 Dictionary displays
+- [X] §6.3 Primaries
+- [X] §6.3.1 Attribute references
 - [X] §6.3.2 Subscriptions and slicings
 - [X] §6.3.2.1 Slicings
 - [X] §6.3.2.2 Comma-separated subscripts
@@ -262,8 +264,6 @@ Most of the remaining items on this list are internal implementation details who
       - §6.2.10.2 Examples
       - §6.2.10.3 Asynchronous generator functions
       - §6.2.10.4 Asynchronous generator-iterator methods
-  - §6.3 Primaries
-    - §6.3.1 Attribute references
   - §6.4 Await expression
   - §6.15 Expression lists
 - §7 Simple statements

@@ -167,6 +167,12 @@ ZagToPythonConversionTest >> testAssociativeAddition2 [
 	self assert: ast convertsTo: expected.
 ]
 
+{ #category : 'tests' }
+ZagToPythonConversionTest >> testAttribute [
+	"Tests that zero-argument sends are converted to attributes (e.g. 'a b' -> 'a.b')."
+	self assert: (ASSend target: (ASRef variable: #a) selector: #b) convertsTo: 'a.b'.
+]
+
 { #category : 'tests - literals' }
 ZagToPythonConversionTest >> testBooleanLiterals [
 	"Test that true/false literals convert properly."

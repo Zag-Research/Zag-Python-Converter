@@ -205,6 +205,12 @@ PythonConversionTest >> testAssignRS [
 	self assertExpression: source convertsTo: expected withLocals: #(#a).
 ]
 
+{ #category : 'tests - operators' }
+PythonConversionTest >> testAttribute [
+	"Tests that attribute references like 'a.b' translate."
+	self assertExpression: 'a.b' convertsTo: (ASSend target: (ASRef variable: #a) selector: #b).
+]
+
 { #category : 'tests - control flow' }
 PythonConversionTest >> testBasicIf [
 	"Tests converting an if statement without any elif or else blocks."

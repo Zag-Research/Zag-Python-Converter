@@ -56,7 +56,16 @@ ZagSendConverter class >> visit: aSend asVisitor: aVisitor [
 	ConverterRules
 		at: aSend selector
 		ifPresent: [ :converter | converter visit: aSend asVisitor: aVisitor ]
-		ifAbsent: [ self error: 'No converter found for provided send' ].
+		ifAbsent: [ (aSend args isNil or: [ aSend args isEmpty ])
+			ifTrue: [ self visitAttributeSend: aSend asVisitor: aVisitor ]
+			ifFalse: [ self error: 'No converter found for provided send' ] ].
+]
+
+{ #category : 'visiting' }
+ZagSendConverter class >> visitAttributeSend: aSend asVisitor: aVisitor [
+	"Translates a zero-argument send into a Python attribute access (e.g. 'a b' -> 'a.b')."
+	aVisitor visit: aSend target.
+	aVisitor resultStream nextPut: $.; nextPutAll: aSend selector asString.
 ]
 
 { #category : 'testing' }
