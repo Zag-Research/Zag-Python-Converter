@@ -235,7 +235,47 @@ ZagToPythonConversionTest >> testCopyFromTo [
 	) convertsTo: 'a[b - 1:c]'.
 ]
 
-{ #category : 'tests - control flow' }
+{ #category : 'tests - functions' }
+ZagToPythonConversionTest >> testCustomCallArgAndSplat [
+	| ast expected |
+	ast := ASSend target: (ASRef variable: #a) selector: #valueWithArguments: args: {
+		ASSend target: (ASArray statements: { ASRef variable: #b }) selector: #, args: { ASRef variable: #c } }.
+	expected := 'a(b, *c)'.
+	self assert: ast convertsTo: expected.
+	
+]
+
+{ #category : 'tests - functions' }
+ZagToPythonConversionTest >> testCustomCallLarge [
+	| ast expected |
+	ast := ASSend target: (ASRef variable: #a) selector: #valueWithArguments: args: {
+		ASArray statements: (#(#b #c #d #e #f #g) collect: [ :v | ASRef variable: v ])}.
+	expected := 'a(b, c, d, e, f, g)'.
+	self assert: ast convertsTo: expected.
+	
+]
+
+{ #category : 'tests - functions' }
+ZagToPythonConversionTest >> testCustomCallSmall [
+	| ast expected |
+	ast := ASSend target: (ASRef variable: #a) selector: #value:value: args: {
+		ASRef variable: #b. ASRef variable: #c }.
+	expected := 'a(b, c)'.
+	self assert: ast convertsTo: expected.
+	
+]
+
+{ #category : 'tests - functions' }
+ZagToPythonConversionTest >> testCustomCallSplat [
+	| ast expected |
+	ast := ASSend target: (ASRef variable: #a) selector: #valueWithArguments: args: {
+		ASRef variable: #b }.
+	expected := 'a(*b)'.
+	self assert: ast convertsTo: expected.
+	
+]
+
+{ #category : 'tests - functions' }
 ZagToPythonConversionTest >> testCustomFunction [
 	| ast expected n math |
 	n := ASRef variable: #n.

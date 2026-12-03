@@ -347,6 +347,42 @@ PythonConversionTest >> testContinue [
 ]
 
 { #category : 'tests - functions' }
+PythonConversionTest >> testCustomCallArgAndSplat [
+	| source expected |
+	source := 'a(b, *c)'.
+	expected := ASSend target: (ASRef variable: #a) selector: #valueWithArguments: args: {
+		ASSend target: (ASArray statements: { ASRef variable: #b }) selector: #, args: { ASRef variable: #c } }.
+	self assertExpression: source convertsTo: expected.
+]
+
+{ #category : 'tests - functions' }
+PythonConversionTest >> testCustomCallLarge [
+	| source expected |
+	source := 'a(b, c, d, e, f, g)'.
+	expected := ASSend target: (ASRef variable: #a) selector: #valueWithArguments: args: {
+		ASArray statements: (#(#b #c #d #e #f #g) collect: [ :v | ASRef variable: v ])}.
+	self assertExpression: source convertsTo: expected.
+]
+
+{ #category : 'tests - functions' }
+PythonConversionTest >> testCustomCallSmall [
+	| source expected |
+	source := 'a(b, c)'.
+	expected := ASSend target: (ASRef variable: #a) selector: #value:value: args: {
+		ASRef variable: #b. ASRef variable: #c }.
+	self assertExpression: source convertsTo: expected.
+]
+
+{ #category : 'tests - functions' }
+PythonConversionTest >> testCustomCallSplat [
+	| source expected |
+	source := 'a(*b)'.
+	expected := ASSend target: (ASRef variable: #a) selector: #valueWithArguments: args: {
+		ASRef variable: #b }.
+	self assertExpression: source convertsTo: expected.
+]
+
+{ #category : 'tests - functions' }
 PythonConversionTest >> testCustomFunction [
 	| source expected n math |
 	source := 'def triangular(n):

@@ -162,6 +162,17 @@ ZagToPythonVisitor >> outputCall: selector args: args [
 ]
 
 { #category : 'printing helpers' }
+ZagToPythonVisitor >> outputCall: selector args: args splat: splat [
+	"Prints a function call with a splat at the end to my stream."
+	self resultStream nextPutAll: selector asString; nextPut: $(.
+	args do: [ :arg | self visit: arg. self resultStream nextPutAll: ', ' ].
+	self resultStream nextPut: $*.
+	self visit: splat.
+	self resultStream nextPut: $).
+	
+]
+
+{ #category : 'printing helpers' }
 ZagToPythonVisitor >> outputCollection: aCollection begin: startDelimiter end: endDelimiter separator: separator [
 	"Output a collection to the standard output.  The start, end and separator can be customized.  All should be strings."
 	self resultStream nextPutAll: startDelimiter.
