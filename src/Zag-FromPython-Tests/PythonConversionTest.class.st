@@ -346,6 +346,26 @@ PythonConversionTest >> testContinue [
 		ASSend target: (ASRef variable: ZagTSBreakContinueConverter breakableBlockClosureName) selector: #continue)
 ]
 
+{ #category : 'tests - functions' }
+PythonConversionTest >> testCustomFunction [
+	| source expected n math |
+	source := 'def triangular(n):
+	return n * (n + 1) / 2'.
+	n := ASRef variable: #n.
+	math := ASSend target: (ASSend target: n selector: #* args: {
+		ASSend target: n selector: #+, args: { ASLiteral literal: 1 }
+	}) selector: #/ args: { ASLiteral literal: 2 }.
+	expected := ASAssign variable: (ASRef variable: #triangular) expression: (
+		ASBlockNode arguments: { n } locals: #() body: { ASSend target: (
+			ASBlockNode arguments: { ASRef variable: ZagTSFunctionConverter returnParameterName } locals: #() body: {
+			ASSend
+				target: (ASRef variable: ZagTSFunctionConverter returnParameterName )
+				selector: #value:
+				args: { math }
+	}) selector: #valueWithReturn}).
+	self assertExpression: source convertsTo: expected withLocals: #(#triangular).
+]
+
 { #category : 'tests - assignment' }
 PythonConversionTest >> testDeleteSlice [
 	"tests using the del statement on slices"

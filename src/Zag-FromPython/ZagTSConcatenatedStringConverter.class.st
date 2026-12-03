@@ -4,9 +4,9 @@ I convert concatenated string literals to Zag.
 Class {
 	#name : 'ZagTSConcatenatedStringConverter',
 	#superclass : 'ZagTSConverter',
-	#category : 'Zag-FromPython-Manifest',
+	#category : 'Zag-FromPython-AST',
 	#package : 'Zag-FromPython',
-	#tag : 'Manifest'
+	#tag : 'AST'
 }
 
 { #category : 'class initialization' }

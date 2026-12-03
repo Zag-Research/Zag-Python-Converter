@@ -142,7 +142,7 @@ This version is mainly about functions, classes and exceptions, but like v0.3, a
 - [X] §8.6.4.8 Sequence Patterns
 - [X] §8.6.4.9 Mapping Patterns
 - [X] §8.6.4.10 Class Patterns
-- [ ] §8.7 Function definitions
+- [X] §8.7 Function definitions
 - [ ] §8.8 Class definitions
 
 ## Unassigned Features

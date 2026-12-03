@@ -7,9 +7,9 @@ Class {
 	#instVars : [
 		'keyword'
 	],
-	#category : 'Zag-FromPython-Manifest',
+	#category : 'Zag-FromPython-AST',
 	#package : 'Zag-FromPython',
-	#tag : 'Manifest'
+	#tag : 'AST'
 }
 
 { #category : 'constants' }

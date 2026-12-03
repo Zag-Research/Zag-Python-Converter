@@ -4,9 +4,9 @@ I am a converter for the with statement.
 Class {
 	#name : 'ZagTSWithConverter',
 	#superclass : 'ZagTSConverter',
-	#category : 'Zag-FromPython-Manifest',
+	#category : 'Zag-FromPython-AST',
 	#package : 'Zag-FromPython',
-	#tag : 'Manifest'
+	#tag : 'AST'
 }
 
 { #category : 'class initialization' }

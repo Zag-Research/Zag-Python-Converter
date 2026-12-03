@@ -8,9 +8,9 @@ Class {
 		'hasAs',
 		'hasElse'
 	],
-	#category : 'Zag-ToPython-Manifest',
+	#category : 'Zag-ToPython-Converter',
 	#package : 'Zag-ToPython',
-	#tag : 'Manifest'
+	#tag : 'Converter'
 }
 
 { #category : 'testing' }

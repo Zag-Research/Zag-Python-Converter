@@ -4,9 +4,9 @@ I am the ZagSendConverter for ensureClosesAfter:.  I convert it to a with statem
 Class {
 	#name : 'ZagEnsureClosesAfterConverter',
 	#superclass : 'ZagSendConverter',
-	#category : 'Zag-ToPython-Manifest',
+	#category : 'Zag-ToPython-Converter',
 	#package : 'Zag-ToPython',
-	#tag : 'Manifest'
+	#tag : 'Converter'
 }
 
 { #category : 'setting' }

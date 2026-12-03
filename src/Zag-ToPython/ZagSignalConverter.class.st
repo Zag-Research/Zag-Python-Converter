@@ -4,9 +4,9 @@ I convert the #signal message
 Class {
 	#name : 'ZagSignalConverter',
 	#superclass : 'ZagSendConverter',
-	#category : 'Zag-ToPython-Manifest',
+	#category : 'Zag-ToPython-Converter',
 	#package : 'Zag-ToPython',
-	#tag : 'Manifest'
+	#tag : 'Converter'
 }
 
 { #category : 'setting' }

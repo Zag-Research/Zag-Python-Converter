@@ -4,9 +4,9 @@ I am the ZagSendConverter for the ensure: message.
 Class {
 	#name : 'ZagEnsureConverter',
 	#superclass : 'ZagSendConverter',
-	#category : 'Zag-ToPython-Manifest',
+	#category : 'Zag-ToPython-Converter',
 	#package : 'Zag-ToPython',
-	#tag : 'Manifest'
+	#tag : 'Converter'
 }
 
 { #category : 'setting' }

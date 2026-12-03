@@ -4,9 +4,9 @@ I am the ZagTSConverter for the raise statement.
 Class {
 	#name : 'ZagTSRaiseConverter',
 	#superclass : 'ZagTSConverter',
-	#category : 'Zag-FromPython-Manifest',
+	#category : 'Zag-FromPython-AST',
 	#package : 'Zag-FromPython',
-	#tag : 'Manifest'
+	#tag : 'AST'
 }
 
 { #category : 'class initialization' }

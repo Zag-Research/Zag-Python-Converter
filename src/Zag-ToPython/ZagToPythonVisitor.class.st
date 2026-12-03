@@ -7,7 +7,8 @@ Class {
 	#instVars : [
 		'resultStream',
 		'indentLevel',
-		'nestingLevel'
+		'nestingLevel',
+		'inFunction'
 	],
 	#category : 'Zag-ToPython-Converter',
 	#package : 'Zag-ToPython',
@@ -32,6 +33,14 @@ ZagToPythonVisitor class >> demangle: aName forClass: aClassName [
 ]
 
 { #category : 'testing' }
+ZagToPythonVisitor class >> isFunction: aBlock [
+	aBlock isASBlock ifFalse: [ ^false ].
+	aBlock body size < 1 ifTrue: [ ^false ].
+	aBlock body first isASSend ifFalse: [ ^false ].
+	^aBlock body first selector = #valueWithReturn.
+]
+
+{ #category : 'testing' }
 ZagToPythonVisitor class >> isPrint: aCascade [
 	"Tests if an ASCascade should be translated to a print statement."
 	| targetMatches twoSends firstMatches secondMatches |
@@ -50,7 +59,7 @@ ZagToPythonVisitor class >> mainMethodSelector [
 
 { #category : 'instance creation' }
 ZagToPythonVisitor class >> new [
-	^self basicNew indentLevel: 0; nestingLevel: 0; yourself.
+	^self basicNew indentLevel: 0; nestingLevel: 0; inFunction: false; yourself.
 ]
 
 { #category : 'constants' }
@@ -100,6 +109,18 @@ ZagToPythonVisitor >> addNesting: anInteger [
 	"Changes my nesting level by the amount provided."
 	"The argument can be a negative integer to reduce nesting."
 	nestingLevel := nestingLevel + anInteger.
+]
+
+{ #category : 'accessing' }
+ZagToPythonVisitor >> inFunction [
+	"Returns true if I am in a function."
+	^ inFunction
+]
+
+{ #category : 'accessing' }
+ZagToPythonVisitor >> inFunction: anObject [
+
+	inFunction := anObject
 ]
 
 { #category : 'testing' }
@@ -198,9 +219,16 @@ ZagToPythonVisitor >> visitArray: anArray [
 { #category : 'visiting' }
 ZagToPythonVisitor >> visitAssign: anAssign [
 	"Visits an ASAssign, adding its associated Python source to my stream."
-	self visit: anAssign variable.
-	resultStream nextPutAll: (self nestingLevel > 1 ifTrue: [' := '] ifFalse: [' = ']).
-	self visit: anAssign expression withBrackets: anAssign expression isASAssign.
+	(self class isFunction: anAssign expression) ifTrue: [
+		self resultStream nextPutAll: 'def '.
+		self outputCall: anAssign variable variable args: anAssign expression arguments.
+		self resultStream nextPut: $:; nextPut: Character cr.
+		self visitFunctionBlock: anAssign expression body first target.
+	] ifFalse: [
+		self visit: anAssign variable.
+		self resultStream nextPutAll: (self nestingLevel > 1 ifTrue: [' := '] ifFalse: [' = ']).
+		self visit: anAssign expression withBrackets: anAssign expression isASAssign.
+	]
 ]
 
 { #category : 'visiting' }
@@ -214,6 +242,17 @@ ZagToPythonVisitor >> visitCascade: aCascade [
 ZagToPythonVisitor >> visitComment: aComment [
 	self resultStream nextPutAll: '# '.
 	self resultStream nextPutAll: aComment text.
+]
+
+{ #category : 'printing helpers' }
+ZagToPythonVisitor >> visitFunctionBlock: aBlock [
+	"Output the provided block as an indented Python block."
+	| previouslyInFunction |
+	previouslyInFunction := self inFunction.
+	self
+		inFunction: true; addIndent: 1;
+		visitStatements: aBlock;
+		addIndent: -1; inFunction: previouslyInFunction.
 ]
 
 { #category : 'printing helpers' }

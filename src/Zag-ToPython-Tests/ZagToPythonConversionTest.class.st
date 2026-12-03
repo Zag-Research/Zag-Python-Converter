@@ -235,6 +235,27 @@ ZagToPythonConversionTest >> testCopyFromTo [
 	) convertsTo: 'a[b - 1:c]'.
 ]
 
+{ #category : 'tests - control flow' }
+ZagToPythonConversionTest >> testCustomFunction [
+	| ast expected n math |
+	n := ASRef variable: #n.
+	math := ASSend target: (ASSend target: n selector: #* args: {
+		ASSend target: n selector: #+, args: { ASLiteral literal: 1 }
+	}) selector: #/ args: { ASLiteral literal: 2 }.
+	ast := ASAssign variable: (ASRef variable: #triangular) expression: (
+		ASBlockNode arguments: { n } locals: #() body: { ASSend target: (
+			ASBlockNode arguments: { ASRef variable: ZagTSFunctionConverter returnParameterName } locals: #() body: {
+			ASSend
+				target: (ASRef variable: ZagTSFunctionConverter returnParameterName )
+				selector: #value:
+				args: { math }
+	}) selector: #valueWithReturn}).
+	expected := 'def triangular(n):
+	return n * (n + 1) / 2
+'.
+	self assert: ast convertsTo: expected.
+]
+
 { #category : 'tests - basic expressions' }
 ZagToPythonConversionTest >> testDatatypeConversion [
 	"Ensures datatype conversions can be converted."
