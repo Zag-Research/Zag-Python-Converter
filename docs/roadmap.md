@@ -125,7 +125,6 @@ This version is mainly about functions, classes and exceptions, but like v0.3, a
 - [X] §7.10 The continue statement
 - [X] §8.4 The try statement
 - [X] §8.4.1 except clause
-- [ ] §8.4.2 except* clause
 - [X] §8.4.3 else clause
 - [X] §8.4.4 finally clause
 - [X] §8.5 The with statement
@@ -145,7 +144,6 @@ This version is mainly about functions, classes and exceptions, but like v0.3, a
 - [X] §8.6.4.9 Mapping Patterns
 - [X] §8.6.4.10 Class Patterns
 - [X] §8.7 Function definitions
-- [ ] §8.8 Class definitions
 
 ## Unassigned Features
 
@@ -275,6 +273,9 @@ Most of the remaining items on this list are internal implementation details who
   - §7.13 The nonlocal statement
   - §7.14 The type statement
 - §8 Compound statements
+	- (§8.4 The try statement)
+		- §8.4.2 except* clause
+	- §8.8 Class definitions
   - §8.9 Coroutines
     - §8.9.1 Coroutine function definition
     - §8.9.2 The async for statement
