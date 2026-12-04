@@ -57,6 +57,19 @@ PythonConversionTest >> testAddition [
 	self assertExpression: source convertsTo: expected.
 ]
 
+{ #category : 'tests - literals' }
+PythonConversionTest >> testAdvancedFormattedStrings [
+	| source expected |
+	source := 'f"The number is {n!a:.2f}."'.
+	expected := {
+		ASLiteral literal: 'The number is '.
+		ASSend target: (ASRef variable: #PythonStringFormatter) selector: #fromString:conversionType:format:
+			args: { ASLiteral literal: '.2f'. ASLiteral literal: #ascii. ASRef variable: #n }.
+		ASLiteral literal: '.'
+	} reduceLeft: [ :accum :each | ASSend target: accum selector: #, args: { each } ].
+	self assertExpression: source convertsTo: expected.
+]
+
 { #category : 'tests - operators' }
 PythonConversionTest >> testAndOrOperator [
 	"Ensure an 'and' expression can be converted to Zag properly."

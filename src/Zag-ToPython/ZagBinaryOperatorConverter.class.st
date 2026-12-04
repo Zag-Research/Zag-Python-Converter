@@ -30,7 +30,8 @@ ZagBinaryOperatorConverter class >> formatStringComponents: aSend [
 ZagBinaryOperatorConverter class >> isValidFormatPart: part [
 	"Returns true iff part is a valid part of a format string."
 	part isASLiteral ifTrue: [ ^part literal isString ].
-	part isASSend ifTrue: [ ^part selector = #asString ].
+	part isASSend ifTrue: [
+		^#(#asString #fromString:format: fromString:conversionType:format:) includes: part selector ].
 	^false.
 ]
 
@@ -112,10 +113,24 @@ ZagBinaryOperatorConverter class >> visitFormatParts: parts asVisitor: aVisitor 
 		aVisitor resultStream nextPutAll: each literal.
 	] ifFalse: [
 		aVisitor resultStream nextPut: ${.
-		aVisitor visit: each target.
+		self visitFormatSend: each asVisitor: aVisitor.
 		aVisitor resultStream nextPut: $}.
 	]].
 	aVisitor resultStream nextPutAll: (isMultiline ifTrue: [ '"""' ] ifFalse: [ '"' ]).
+]
+
+{ #category : 'visiting' }
+ZagBinaryOperatorConverter class >> visitFormatSend: aSend asVisitor: aVisitor [
+	| expression conversion formatString |
+	expression := nil. conversion := nil. formatString := nil.
+	expression := aSend selector = #asString ifTrue: [ aSend target ] ifFalse: [ aSend args last ].
+	aSend selector = #fromString:format: ifTrue: [ formatString := aSend args first literal ].
+	aSend selector = #fromString:conversionType:format: ifTrue: [
+		formatString := aSend args first literal.
+		conversion := aSend args second literal ].
+	aVisitor visit: expression.
+	conversion ifNotNil: [ aVisitor resultStream nextPut: $!; nextPut: conversion asString first ].
+	formatString ifNotNil: [ aVisitor resultStream nextPut: $:; nextPutAll: formatString ].
 ]
 
 { #category : 'visiting' }

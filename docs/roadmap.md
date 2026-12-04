@@ -97,9 +97,9 @@ This phase of development is mostly oriented around things that I missed in vers
 This version is mainly about functions, classes and exceptions, but like v0.3, also includes many smaller things.
 
 - [X] §2 Lexical Analysis
-- [ ] §2.5.7 f-strings
+- [X] §2.5.7 f-strings
 - [ ] §2.5.8 t-strings
-- [ ] §2.5.9 Formal grammar for f-strings
+- [X] §2.5.9 Formal grammar for f-strings
 - [X] §4.3 Exceptions
 - [X] §6.2.2 Identifiers (Names)
 - [X] §6.2.2.1 Private name mangling

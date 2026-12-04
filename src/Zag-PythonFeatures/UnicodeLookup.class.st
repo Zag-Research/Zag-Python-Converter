@@ -8,9 +8,9 @@ Class {
 		'NamesToCodepoints',
 		'UnicodeData'
 	],
-	#category : 'Zag-PythonFeatures-Unicode',
+	#category : 'Zag-PythonFeatures-Strings',
 	#package : 'Zag-PythonFeatures',
-	#tag : 'Unicode'
+	#tag : 'Strings'
 }
 
 { #category : 'accessing' }

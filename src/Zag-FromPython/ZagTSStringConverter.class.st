@@ -21,6 +21,12 @@ ZagTSStringConverter class >> basicEscapes [
 ]
 
 { #category : 'constants' }
+ZagTSStringConverter class >> fStringConversions [
+	"The possible conversion types for format strings."
+	^{ 's' -> #str. 'r' -> #repr. 'a' -> #ascii } asDictionary
+]
+
+{ #category : 'constants' }
 ZagTSStringConverter class >> hexEscapeSizes [
 	^{ $x -> 2. $u -> 4. $U -> 8 } asDictionary
 ]
@@ -114,16 +120,42 @@ ZagTSStringConverter >> convertToZagAST: aZagTSNode [
 ]
 
 { #category : 'converting' }
+ZagTSStringConverter >> formatStringToZagAST: aZagTSNode [
+	| pythonToParse |
+	pythonToParse := 'f"',aZagTSNode sourcePart allButFirst,'"'.
+	^((ZagTSNode newRoot: pythonToParse) >> 1) asZagASTNode.
+]
+
+{ #category : 'converting' }
 ZagTSStringConverter >> formattedToZagAST: stringParts type: stringType [
 	^(stringParts collect: [ :part |
 		{
 			#string_content -> [ :p | self stringContentToZagAST: p sourcePart type: stringType ].
-			#interpolation -> [ :p | ASSend target: (p >> 1) asZagASTNode selector: #asString ].
+			#interpolation -> [ :p | self interpolationToZagAST: p ].
 		} asDictionary
 			at: part tsNodeType
 			ifPresent: [ :b | b value: part ]
 			ifAbsent: [ self error: 'Unrecognized type for string child' ]
 	]) reduceLeft: [ :accum :part | ASSend target: accum selector: #, args: { part } ]
+]
+
+{ #category : 'converting' }
+ZagTSStringConverter >> interpolationToZagAST: aZagTSNode [
+	| conversion format |
+	aZagTSNode childrenCount = 1
+		ifTrue: [ ^ASSend target: (aZagTSNode >> 1) asZagASTNode selector: #asString ].
+	conversion := nil. format := ''.
+	aZagTSNode children allButFirstDo: [ :each |
+		each tsNodeType = #type_conversion
+			ifTrue: [ conversion := ASLiteral literal: (self class fStringConversions
+				at: each sourcePart allButFirst ifAbsent: [ self error: 'Invalid conversion type' ]) ].
+		each tsNodeType = #format_specifier
+			ifTrue: [ format := self formatStringToZagAST: each ]].
+	^conversion
+		ifNil: [ ASSend target: (ASRef variable: #PythonStringFormatter) selector: #fromString:format: args: { 
+			format. (aZagTSNode >> 1) asZagASTNode }]
+		ifNotNil: [ ASSend target: (ASRef variable: #PythonStringFormatter) selector: #fromString:conversionType:format: args: { 
+			format. conversion. (aZagTSNode >> 1) asZagASTNode }]
 ]
 
 { #category : 'converting' }

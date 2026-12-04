@@ -65,6 +65,19 @@ ZagToPythonConversionTest >> testAdditionMultiplication [
 	self assert: ast convertsTo: expected.
 ]
 
+{ #category : 'tests - literals' }
+ZagToPythonConversionTest >> testAdvancedFormattedStrings [
+	| ast expected |
+	ast := {
+		ASLiteral literal: 'The number is '.
+		ASSend target: (ASRef variable: #PythonStringFormatter) selector: #fromString:conversionType:format:
+			args: { ASLiteral literal: '.2f'. ASLiteral literal: #ascii. ASRef variable: #n }.
+		ASLiteral literal: '.'
+	} reduceLeft: [ :accum :each | ASSend target: accum selector: #, args: { each } ].
+	expected := 'f"The number is {n!a:.2f}."'.
+	self assert: ast convertsTo: expected.
+]
+
 { #category : 'tests - arrays' }
 ZagToPythonConversionTest >> testArrayAccess [
 	"Test converting accessing an array element using at:."
