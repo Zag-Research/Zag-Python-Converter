@@ -145,6 +145,8 @@ This version is mainly about functions, classes and exceptions, but like v0.3, a
 - [X] §8.6.4.10 Class Patterns
 - [X] §8.7 Function definitions
 
+*Note: due to bugs in the tree-sitter dependency, some of these features only work for Zag→Python at the moment.*
+
 ## Unassigned Features
 
 There are a total of 258 items to implement.  If the item is surrounded by brackets, this means the item itself is categorized but it is left here because some sub-items are not.
