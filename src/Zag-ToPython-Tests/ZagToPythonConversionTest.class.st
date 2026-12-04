@@ -933,6 +933,19 @@ else:
 	self assert: actual equals: expected.
 ]
 
+{ #category : 'tests - literals' }
+ZagToPythonConversionTest >> testTemplateFormattedStrings [
+	| ast expected |
+	ast := ASSend target: (ASRef variable: #PythonStringTemplate) selector: #parts: args: {
+		ASArray statements: {
+			ASLiteral literal: 'The number is '.
+			ASSend target: (ASRef variable: #PythonStringInterpolation) selector: #value:sourcePart: 
+				args: { ASRef variable: #n. ASLiteral literal: 'n!a:.2f' }.
+			ASLiteral literal: '.' }}.
+	expected := 't"The number is {n!a:.2f}."'.
+	self assert: ast convertsTo: expected.
+]
+
 { #category : 'tests - basic expressions' }
 ZagToPythonConversionTest >> testToExclusive [
 	"Tests converting the #toExclusive: message to Python."

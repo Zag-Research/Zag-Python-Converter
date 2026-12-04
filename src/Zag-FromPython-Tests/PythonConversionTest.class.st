@@ -1030,6 +1030,19 @@ PythonConversionTest >> testStringTypeErrors [
 		do: [ :each | self should: [ ZagTSStringConverter stringType: each ] raise: Error ].
 ]
 
+{ #category : 'tests - literals' }
+PythonConversionTest >> testTemplateFormattedStrings [
+	| source expected |
+	source := 't"The number is {n!a:.2f}."'.
+	expected := ASSend target: (ASRef variable: #PythonStringTemplate) selector: #parts: args: {
+		ASArray statements: {
+			ASLiteral literal: 'The number is '.
+			ASSend target: (ASRef variable: #PythonStringInterpolation) selector: #value:sourcePart: 
+				args: { ASRef variable: #n. ASLiteral literal: 'n!a:.2f' }.
+			ASLiteral literal: '.' }}.
+	self assertExpression: source convertsTo: expected.
+]
+
 { #category : 'tests - control flow' }
 PythonConversionTest >> testTryExcept [
 	self assertExpression: 'try:

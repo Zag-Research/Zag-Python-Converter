@@ -107,16 +107,14 @@ ZagTSStringConverter class >> stringType: prefix [
 
 { #category : 'converting' }
 ZagTSStringConverter >> convertToZagAST: aZagTSNode [
-	| pythonPrefix stringType |
+	| pythonPrefix stringType parts pythonString |
 	pythonPrefix := (aZagTSNode >> 1) sourcePart trimRight: [ :c | '''"' includes: c ].
 	stringType := self class stringType: pythonPrefix.
-	^(stringType includesAny: #(#Formatted #Template)) ifTrue: [ | parts |
-		parts := aZagTSNode children copyFrom: 2 to: aZagTSNode childrenCount - 1.
-		self formattedToZagAST: parts type: stringType.
-	] ifFalse: [ | pythonString |
-		pythonString := (aZagTSNode >> 2) sourcePart.
-		self stringContentToZagAST: pythonString type: stringType
-	].
+	parts := aZagTSNode children copyFrom: 2 to: aZagTSNode childrenCount - 1.
+	(stringType includes: #Formatted) ifTrue: [ ^self formattedToZagAST: parts type: stringType ].
+	(stringType includes: #Template) ifTrue: [ ^self templateToZagAST: parts type: stringType ].
+	pythonString := (aZagTSNode >> 2) sourcePart.
+	^self stringContentToZagAST: pythonString type: stringType.
 ]
 
 { #category : 'converting' }
@@ -137,6 +135,14 @@ ZagTSStringConverter >> formattedToZagAST: stringParts type: stringType [
 			ifPresent: [ :b | b value: part ]
 			ifAbsent: [ self error: 'Unrecognized type for string child' ]
 	]) reduceLeft: [ :accum :part | ASSend target: accum selector: #, args: { part } ]
+]
+
+{ #category : 'converting' }
+ZagTSStringConverter >> interpolationToTemplateZagAST: aZagTSNode [
+	^ASSend target: (ASRef variable: #PythonStringInterpolation) selector: #value:sourcePart: args: {
+		(aZagTSNode >> 1) asZagASTNode.
+		ASLiteral literal: aZagTSNode sourcePart allButFirst allButLast.
+	}
 ]
 
 { #category : 'converting' }
@@ -173,4 +179,18 @@ ZagTSStringConverter >> stringContentToZagAST: pythonString type: stringType [
 			ASSend target: (ASSend target: literal selector: #asByteArray args: #())
 				selector: #immutableView args: #()
 		] ifFalse: [ literal ].
+]
+
+{ #category : 'converting' }
+ZagTSStringConverter >> templateToZagAST: stringParts type: stringType [
+	^ASSend target: (ASRef variable: #PythonStringTemplate) selector: #parts: args: {
+		ASArray statements: (stringParts collect: [ :part |
+			{
+				#string_content -> [ :p | self stringContentToZagAST: p sourcePart type: stringType ].
+				#interpolation -> [ :p | self interpolationToTemplateZagAST: p ].
+			} asDictionary
+				at: part tsNodeType
+				ifPresent: [ :b | b value: part ]
+				ifAbsent: [ self error: 'Unrecognized type for string child' ]
+		]) }
 ]
