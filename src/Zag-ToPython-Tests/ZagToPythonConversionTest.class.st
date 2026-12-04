@@ -174,6 +174,18 @@ ZagToPythonConversionTest >> testAttribute [
 ]
 
 { #category : 'tests - literals' }
+ZagToPythonConversionTest >> testBasicFormattedStrings [
+	| ast expected |
+	ast := {
+		ASLiteral literal: 'Hello '.
+		ASSend target: (ASRef variable: #name) selector: #asString.
+		ASLiteral literal: '!'
+	} reduceLeft: [ :accum :each | ASSend target: accum selector: #, args: { each } ].
+	expected := 'f"Hello {name}!"'.
+	self assert: ast convertsTo: expected.
+]
+
+{ #category : 'tests - literals' }
 ZagToPythonConversionTest >> testBooleanLiterals [
 	"Test that true/false literals convert properly."
 	self assert: (ASLiteral literal: true) convertsTo: 'True'.
@@ -223,7 +235,7 @@ ZagToPythonConversionTest >> testConcatenation [
 	"Tests converting a simple string concatenation expression."
 	| ast |
 	ast := ASSend target: (ASLiteral literal: 'a') selector: #, args: { ASLiteral literal: 'b' }.
-	self assert: ast convertsToAnyOf: #('"a" + "b"' '"a" "b"').
+	self assert: ast convertsToAnyOf: #('"a" + "b"' '"a" "b"' 'f"ab"').
 ]
 
 { #category : 'tests - control flow' }

@@ -101,10 +101,35 @@ ZagTSStringConverter class >> stringType: prefix [
 
 { #category : 'converting' }
 ZagTSStringConverter >> convertToZagAST: aZagTSNode [
-	| pythonString pythonPrefix stringType smalltalkString literal |
-	pythonString := (aZagTSNode >> 2) sourcePart.
+	| pythonPrefix stringType |
 	pythonPrefix := (aZagTSNode >> 1) sourcePart trimRight: [ :c | '''"' includes: c ].
 	stringType := self class stringType: pythonPrefix.
+	^(stringType includesAny: #(#Formatted #Template)) ifTrue: [ | parts |
+		parts := aZagTSNode children copyFrom: 2 to: aZagTSNode childrenCount - 1.
+		self formattedToZagAST: parts type: stringType.
+	] ifFalse: [ | pythonString |
+		pythonString := (aZagTSNode >> 2) sourcePart.
+		self stringContentToZagAST: pythonString type: stringType
+	].
+]
+
+{ #category : 'converting' }
+ZagTSStringConverter >> formattedToZagAST: stringParts type: stringType [
+	^(stringParts collect: [ :part |
+		{
+			#string_content -> [ :p | self stringContentToZagAST: p sourcePart type: stringType ].
+			#interpolation -> [ :p | ASSend target: (p >> 1) asZagASTNode selector: #asString ].
+		} asDictionary
+			at: part tsNodeType
+			ifPresent: [ :b | b value: part ]
+			ifAbsent: [ self error: 'Unrecognized type for string child' ]
+	]) reduceLeft: [ :accum :part | ASSend target: accum selector: #, args: { part } ]
+]
+
+{ #category : 'converting' }
+ZagTSStringConverter >> stringContentToZagAST: pythonString type: stringType [
+	"Converts a Python string literal with the provided type to a Zag AST."
+	| smalltalkString literal |
 	smalltalkString := (stringType includes: #Raw)
 		ifTrue: [ pythonString replaceAll: '''' with: '''''' ]
 		ifFalse: [ self class parseLiteral: pythonString ].

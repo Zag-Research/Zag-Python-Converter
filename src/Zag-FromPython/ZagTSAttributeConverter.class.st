@@ -4,9 +4,9 @@ I am the ZagTSConverter for attribute references (e.g. 'a.b').  I simply transla
 Class {
 	#name : 'ZagTSAttributeConverter',
 	#superclass : 'ZagTSConverter',
-	#category : 'Zag-FromPython-Manifest',
+	#category : 'Zag-FromPython-AST',
 	#package : 'Zag-FromPython',
-	#tag : 'Manifest'
+	#tag : 'AST'
 }
 
 { #category : 'class initialization' }

@@ -45,6 +45,13 @@ ManifestZagToPython class >> ruleReGuardClauseRuleV1FalsePositive [
 ]
 
 { #category : 'code-critics' }
+ManifestZagToPython class >> ruleReNilBranchRuleV1FalsePositive [
+
+	<ignoreForCoverage>
+	^ #(#(#(#RGMethodDefinition #(#'ZagBinaryOperatorConverter class' #formatStringComponents: #true)) #'2026-12-04T09:48:51.355-05:00') )
+]
+
+{ #category : 'code-critics' }
 ManifestZagToPython class >> ruleRefersToClassRuleV1FalsePositive [
 
 	<ignoreForCoverage>

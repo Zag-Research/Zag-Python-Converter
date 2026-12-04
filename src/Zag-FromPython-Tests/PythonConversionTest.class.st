@@ -211,6 +211,18 @@ PythonConversionTest >> testAttribute [
 	self assertExpression: 'a.b' convertsTo: (ASSend target: (ASRef variable: #a) selector: #b).
 ]
 
+{ #category : 'tests - literals' }
+PythonConversionTest >> testBasicFormattedStrings [
+	| source expected |
+	source := 'f"Hello {name}!"'.
+	expected := {
+		ASLiteral literal: 'Hello '.
+		ASSend target: (ASRef variable: #name) selector: #asString.
+		ASLiteral literal: '!'
+	} reduceLeft: [ :accum :each | ASSend target: accum selector: #, args: { each } ].
+	self assertExpression: source convertsTo: expected.
+]
+
 { #category : 'tests - control flow' }
 PythonConversionTest >> testBasicIf [
 	"Tests converting an if statement without any elif or else blocks."
